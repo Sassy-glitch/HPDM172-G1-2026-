@@ -6,12 +6,12 @@ USE `Hospital_database`;
 -- 1. HOSPITAL LIST TABLE
 
 CREATE TABLE Hospital_list(         
-hospital_id INT,                 
-hospital_name VARCHAR(50),
-address VARCHAR(50),
-number_of_beds INT,
-hospital_type VARCHAR(50),                          
-accreditation_date DATE,
+hospital_id INT PRIMARY KEY NOT NULL,                 
+hospital_name VARCHAR(50) NOT NULL,
+address VARCHAR(50) NOT NULL,
+number_of_beds INT NOT NULL,
+hospital_type VARCHAR(50) NOT NULL,                          
+accreditation_date DATE NOT NULL,
 emergency_services VARCHAR(10)
 );
 
@@ -63,13 +63,15 @@ VALUES
 
 -- 2.  Doctor list table
 CREATE TABLE Doctor_list(         
-doctor_id INT,                 
+doctor_id INT PRIMARY KEY,                 
 first_name VARCHAR(20),
 last_name VARCHAR(20),
 date_of_birth DATE,
 address VARCHAR(50),                          
 specialty VARCHAR(20),
-hospital_id INT
+hospital_id INT NOT NULL,
+
+FOREIGN KEY(hospital_id) REFERENCES Hospital_list(hospital_id)
 );
 
 INSERT INTO Doctor_list(doctor_id, first_name, last_name, date_of_birth, address, specialty, hospital_id)
@@ -180,12 +182,16 @@ VALUES
 
 -- 3. Patient list Table
 CREATE TABLE Patient_list(         
-patient_id INT,                 
-first_name VARCHAR(20),
-last_name VARCHAR(20),
-date_of_birth DATE,
+patient_id INT PRIMARY KEY,                 
+first_name VARCHAR(20) NOT NULL,
+last_name VARCHAR(20) NOT NULL,
+date_of_birth DATE NOT NULL,
 address VARCHAR(50),                          
-doctor_id INT
+doctor_id INT NOT NULL,
+
+FOREIGN KEY (doctor_id) 
+REFERENCES Doctor_list(doctor_id) 
+
 );
 
 INSERT INTO Patient_list(patient_id, first_name, last_name, date_of_birth, address, doctor_id)
@@ -796,9 +802,9 @@ VALUES
 
 -- 4. Medication list table
 CREATE TABLE Medication_list(         
-medication_id INT,                 
-medication_name VARCHAR(20),
-dosage VARCHAR(30)
+medication_id INT PRIMARY KEY,                 
+medication_name VARCHAR(20) NOT NULL,
+dosage VARCHAR(30) NOT NULL
 );
 
 INSERT INTO Medication_list(medication_id, medication_name, dosage)
@@ -839,11 +845,15 @@ VALUES
 
 -- 5. Prescription list Table
 CREATE TABLE Prescription_list(
-prescription_id INT,      
-patient_id INT, 
-doctor_id INT,
-medication_id INT,                
-prescription_date DATE
+prescription_id INT PRIMARY KEY,      
+patient_id INT NOT NULL, 
+doctor_id INT NOT NULL,
+medication_id INT NOT NULL,                
+prescription_date DATE NOT NULL,
+
+FOREIGN KEY (patient_id) REFERENCES Patient_list(patient_id), 
+FOREIGN KEY (doctor_id) REFERENCES Doctor_list(doctor_id), 
+FOREIGN KEY (medication_id) REFERENCES Medication_list(medication_id)
 );
 
 INSERT INTO Prescription_list(prescription_id, patient_id, doctor_id, medication_id, prescription_date )
@@ -1354,8 +1364,8 @@ VALUES
 
 -- 6. Disease Table
 CREATE TABLE Disease_list(
-disease_id INT,      
-disease_name VARCHAR(40)
+disease_id INT PRIMARY KEY,      
+disease_name VARCHAR(40) NOT NULL UNIQUE
 );
 
 INSERT INTO Disease_list(disease_id, disease_name)
@@ -1385,15 +1395,19 @@ VALUES
 
 
 -- 7. Appointment Table
-CREATE TABLE Appointment_list(
-appointment_id INT,      
-patient_id INT, 
-doctor_id INT,
-appointment_date DATETIME,
-status VARCHAR(20)
+CREATE TABLE Appointment(
+appointment_id INT PRIMARY KEY,      
+patient_id INT NOT NULL, 
+doctor_id INT NOT NULL,
+appointment_date DATETIME NOT NULL,
+status VARCHAR(20) NOT NULL,
+
+FOREIGN KEY (patient_id) REFERENCES Patient_list(patient_id), 
+FOREIGN KEY (doctor_id) REFERENCES Doctor_list(doctor_id)
+
 );
 
-INSERT INTO Appointment_list(appointment_id, patient_id, doctor_id, appointment_date, status)
+INSERT INTO Appointment(appointment_id, patient_id, doctor_id, appointment_date, status)
 VALUES
 (1, 358, 12, '2027-01-06 10:20:00', 'Confirmed'),
 (2, 271, 62, '2027-01-06 13:00:00', 'Confirmed'),
@@ -1701,12 +1715,15 @@ VALUES
 
 -- 8. Lab_results Table
 CREATE TABLE Lab_results(
-lab_result_id INT,      
-patient_id INT, 
-doctor_id INT,
-test_type VARCHAR(30),
-result_value DECIMAL(10,1),
-test_date DATE
+lab_result_id INT PRIMARY KEY,      
+patient_id INT NOT NULL, 
+doctor_id INT NOT NULL,
+test_type VARCHAR(30) NOT NULL,
+result_value DECIMAL(10,1) NOT NULL,
+test_date DATE NOT NULL,
+
+FOREIGN KEY(patient_id) REFERENCES Patient_list(patient_id), 
+FOREIGN KEY(doctor_id) REFERENCES Doctor_list(doctor_id) 
 );
 
 INSERT INTO Lab_results(lab_result_id, patient_id, doctor_id, test_type, result_value, test_date)
@@ -2017,8 +2034,11 @@ VALUES
 
 -- 9. Medication Table
 CREATE TABLE Disease_medication(    
-disease_id INT,     
-medication_id INT                
+disease_id INT NOT NULL,     
+medication_id INT NOT NULL,        
+
+FOREIGN KEY(disease_id) REFERENCES Disease_list(disease_id), 
+FOREIGN KEY(medication_id) REFERENCES Medication_list(medication_id)         
 );
 
 INSERT INTO Disease_medication(disease_id, medication_id)
@@ -2084,8 +2104,12 @@ VALUES
 
 -- 10. Disease specialist Table
 CREATE TABLE Disease_specialist(    
-disease_id INT,     
-doctor_id INT                
+disease_id INT NOT NULL,     
+doctor_id INT NOT NULL, 
+PRIMARY KEY (disease_id, doctor_id), 
+
+FOREIGN KEY(disease_id) REFERENCES Disease_list(disease_id), 
+FOREIGN KEY(doctor_id) REFERENCES Doctor_list(doctor_id)               
 );
 
 INSERT INTO Disease_specialist(disease_id, doctor_id)
@@ -2390,7 +2414,6 @@ VALUES
 (20,96),
 (20,100)
 ;
-
 
 
 
