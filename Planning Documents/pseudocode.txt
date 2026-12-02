@@ -28,12 +28,12 @@ OUTPUT prescription_id, prescription_date, doctor_name, patient_name, medication
 
 #Query 4: Add a new patient registered with a doctor
 INPUT: first_name, last_name, date_of_birth, address, doctor_id
-ADD a new patient to Patient using input details
+ADD a new patient to Patient_list using input details
 OUTPUT "New patient added"
 
 #Query 5: Update the address of an existing patient
 INPUT: patient_id, new_address
-FIND the patient in Patient
+FIND the patient in Patient_list
 KEEP only the patient whose patient_id matches the input
 CHANGE their address to new_address
 OUTPUT "Patient address updated"
@@ -50,7 +50,7 @@ OUTPUT patient_name, address
 #Query 7: List of patients possibly suffering from a particular disease
 INPUT: disease_name
 GET all diseases
-LINK each disease to its medication in disease_medication using disease_id
+LINK each disease to its medication in Disease_medication using disease_id
 LINK each of those to its medication details using medication_id
 LINK each medication to its prescription using medication_id
 LINK each prescription to its patient using patient_id
@@ -61,7 +61,7 @@ OUTPUT patient_id, patient_name, disease_name, medication_name
 #Query 8: List of doctors specialising in a particular disease
 INPUT: disease_name
 GET all diseases
-LINK each disease to its specialists in disease_specialist using disease_id
+LINK each disease to its specialists in Disease_specialist using disease_id
 LINK each specialist to their doctor details using doctor_id
 LINK each doctor to their hospital using hospital_id
 KEEP only doctors whose disease_name matches the input
@@ -127,7 +127,7 @@ OUTPUT doctor_id, doctor_name, total_prescriptions
 #Query 16: List doctors at the hospital with the most beds
 GET all doctors
 LINK each doctor to their hospital using hospital_id
-FIND the largest number_of_beds in Hospital
+FIND the largest number_of_beds in Hospital_list
 KEEP only doctors whose hospital's number_of_beds equals the largest
 OUTPUT doctor_id, doctor_name, specialty, hospital_name, number_of_beds
 
@@ -161,7 +161,7 @@ OUTPUT appointment_id, appointment_date, status, patient_name, doctor_name, hosp
 
 #Query 21: List all patients linked to possible diseases
 GET all diseases
-LINK each disease to its medications in disease_medication using disease_id
+LINK each disease to its medications in Disease_medication using disease_id
 LINK each of those to its medication details using medication_id
 LINK each medication to its prescription using medication_id
 LINK each prescription to its patient using patient_id
