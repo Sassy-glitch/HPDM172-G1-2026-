@@ -29,7 +29,8 @@ Built for HPDM172 Coursework by Group 1.
 
 ## Database Overview:
 Entity–relationship diagram (ERD) of a healthcare database showing relationships between hospitals, doctors, patients, appointments, prescriptions, medications, diseases, and laboratory results.
-[<img width="1751" height="1348" alt="computational ERD" src="https://github.com/user-attachments/assets/5261d8eb-f09d-4caa-807a-f40b561b69fb" />](https://github.com/Sassy-glitch/HPDM172-G1-2026-/blob/main/Planning%20Documents/computational%20ERD.png?raw=true)
+![Computational ERD]<img width="1697" height="1342" alt="image" src="https://github.com/user-attachments/assets/00e97d63-8cad-4441-91b2-9afaa1e37d8a" />
+
 
 
 ### Information Included:
