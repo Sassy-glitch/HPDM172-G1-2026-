@@ -63,15 +63,12 @@ Appointments and lab results each belong to one patient and are requested by one
 
 ### Naming Conventions:
 
-Table Names: lowercase, plural, underscores between words.
+Table Names: Capitalised, singular, underscores between words.
 
-Column Names: lowercase, plural, underscores between words.
+Column Names: Lowercase, underscores between words (snake case)
 
-- Primary keys: ?? -
-- 
-- Foreign keys: ?? -
-- 
-Link tables: the two table names joined by an underscore.
+SQL Constraints: Uppercase (screaming snake case)
+
 
 - Query files: numbered with a clear name -
 
