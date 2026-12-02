@@ -10,8 +10,8 @@ DELIMITER $$
                 CONCAT(d.first_name,' ', d.last_name) AS doctor_name,
                 d.specialty,
                 h.hospital_name
-         FROM doctor d
-         JOIN hospital h ON h.hospital_id = d.hospital_id
+         FROM Doctor_list d
+         JOIN Hospital_list h ON h.hospital_id = d.hospital_id
          WHERE h.hospital_name = p_hospital_name
          ORDER BY d.last_name,d.first_name;
    END$$
@@ -24,12 +24,12 @@ DROP PROCEDURE IF EXISTS list_prescription_for_patient$$
                 pr.prescription_date,
                 CONCAT(p.first_name,' ',p.last_name) AS patient_name,
                 m.medication_name,
-                m.Dosage,
+                m.dosage,
                 CONCAT(d.first_name,' ',d.last_name) AS doctor_name
-         FROM prescription pr
-         JOIN patient p ON p.patient_id = pr.patient_id
-         JOIN medication m ON m.medication_id = pr.medication_id
-         JOIN doctor d ON d.doctor_id = pr.doctor_id
+         FROM Prescription_list pr
+         JOIN Patient_list p ON p.patient_id = pr.patient_id
+         JOIN Medication_list m ON m.medication_id = pr.medication_id
+         JOIN Doctor_list d ON d.doctor_id = pr.doctor_id
          WHERE pr.patient_id = p_patient_id
          ORDER BY pr.prescription_date;
   END$$
@@ -44,11 +44,11 @@ DROP PROCEDURE IF EXISTS list_prescription_by_doctor$$
                 CONCAT(d.first_name,' ',d.last_name) AS doctor_name,
                 CONCAT(p.first_name,' ',p.last_name) AS patient_name,
                 m.medication_name,
-                m.Dosage
-         FROM prescription pr
-         JOIN doctor d ON d.doctor_id = pr.doctor_id
-         JOIN patient p ON p.patient_id = pr.patient_id
-         JOIN medication m ON m.medication_id = pr.medication_id
+                m.dosage
+         FROM Prescription_list pr
+         JOIN Doctor_list d ON d.doctor_id = pr.doctor_id
+         JOIN Patient_list p ON p.patient_id = pr.patient_id
+         JOIN Medication_list m ON m.medication_id = pr.medication_id
          WHERE pr.doctor_id = p_doctor_id
          ORDER BY pr.prescription_date;
    END$$
@@ -60,13 +60,13 @@ DROP PROCEDURE IF EXISTS list_prescription_by_doctor$$
           p.last_name AS patient_last_name,
           p.first_name AS patient_first_name,
           m.medication_name,
-          m.Dosage,
+          m.dosage,
           CONCAT(d.first_name,' ',d.last_name) AS doctor_name,
           pr.prescription_date
-   FROM prescription pr
-   JOIN patient p ON p.patient_id = pr.patient_id
-   JOIN medication m ON m.medication_id = pr.medication_id
-   JOIN doctor d ON d.doctor_id = pr.doctor_id
+   FROM Prescription_list pr
+   JOIN Patient_list p ON p.patient_id = pr.patient_id
+   JOIN Medication_list m ON m.medication_id = pr.medication_id
+   JOIN Doctor_list d ON d.doctor_id = pr.doctor_id
    ORDER BY p.last_name,p.first_name,pr.prescription_date;
  
 DELIMITER $$
@@ -79,11 +79,11 @@ DELIMITER $$
        IN p_address VARCHAR(255),
        IN p_doctor_id INT)
    BEGIN
-       IF NOT EXISTS(SELECT 1 FROM doctor WHERE doctor_id = p_doctor_id) THEN
+       IF NOT EXISTS(SELECT 1 FROM Doctor_list WHERE doctor_id = p_doctor_id) THEN
             SIGNAL SQLSTATE '45000'
                 SET MESSAGE_TEXT = 'Doctor does not exist - patient not added';
        END IF;
-       INSERT INTO patient (first_name, last_name, date_of_birth, Address, doctor_id)
+       INSERT INTO Patient_list (first_name, last_name, date_of_birth, address, doctor_id)
        VALUES (p_first_name, p_last_name, p_dob, p_address, p_doctor_id);
        SELECT LAST_INSERT_ID() AS new_patient_id;
   END$$
@@ -94,8 +94,8 @@ DELIMITER $$
        IN p_patient_id INT,
        IN p_new_address VARCHAR(255))
    BEGIN
-       UPDATE patient
-       SET Address = p_new_address
+       UPDATE Patient_list
+       SET address = p_new_address
        WHERE patient_id = p_patient_id;
        SELECT ROW_COUNT() AS RowsUpdated;
    END$$
@@ -104,10 +104,10 @@ DELIMITER $$
   DROP PROCEDURE IF EXISTS list_patient_mailing_by_hospital$$
    CREATE PROCEDURE list_patient_mailing_by_hospital(IN p_hospital_name VARCHAR(100))
    BEGIN
-       SELECT CONCAT(p.first_name,' ',p.last_name) AS patient_name, p.Address
-       FROM patients p
-       JOIN doctors d ON d.doctor_id = p.doctor_id
-       JOIN hospitals h ON h.hospital_id = d.hospital_id
+       SELECT CONCAT(p.first_name,' ',p.last_name) AS patient_name, p.address
+       FROM Patient_list p
+       JOIN Doctor_list d ON d.doctor_id = p.doctor_id
+       JOIN Hospital_list h ON h.hospital_id = d.hospital_id
        WHERE h.hospital_name = p_hospital_name
        ORDER BY p.last_name, p.first_name;
   END$$
@@ -120,8 +120,8 @@ DELIMITER ;
           d.specialty,
           h.hospital_name,
           h.accreditation_date
-   FROM doctor d
-   JOIN hospital h ON h.hospital_id = d.hospital_id
+   FROM Doctor_list d
+   JOIN Hospital_list h ON h.hospital_id = d.hospital_id
    WHERE h.hospital_type = 'Teaching'
       AND h.accreditation_date >='2015-01-01'
       AND h.accreditation_date < '2025-01-01'
@@ -137,11 +137,11 @@ DELIMITER $$
               CONCAT(p.first_name,' ',p.last_name) AS patient_name,
               dis.disease_name,
               m.medication_name AS MedicationPrescribed
-       FROM disease dis
+       FROM Disease_list dis
        JOIN disease_medication dm ON dm.disease_id = dis.disease_id
-       JOIN medication m ON m.medication_id = dm.medication_id
-       JOIN prescription pr ON  pr.medication_id = dm.medication_id
-       JOIN patient p ON p.patient_id = pr.patient_id
+       JOIN Medication_list m ON m.medication_id = dm.medication_id
+       JOIN Prescription_list pr ON  pr.medication_id = dm.medication_id
+       JOIN Patient_list p ON p.patient_id = pr.patient_id
        WHERE dis.disease_name = p_disease_name
        ORDER BY patient_name;
    END$$
@@ -155,10 +155,10 @@ DELIMITER $$
               d.specialty,
               h.hospital_name,
               dis.disease_name
-       FROM disease dis
+       FROM Disease_list dis
        JOIN disease_specialist ds ON ds.disease_id = dis.disease_id
-       JOIN doctor d ON d.doctor_id = ds.doctor_id
-       JOIN hospital h ON h.hospital_id = d.hospital_id
+       JOIN Doctor_list d ON d.doctor_id = ds.doctor_id
+       JOIN Hospital_list h ON h.hospital_id = d.hospital_id
        WHERE dis.disease_name = p_disease_name
        ORDER BY h.hospital_name,d.last_name;
   END$$
@@ -172,8 +172,8 @@ DELIMITER $$
           lr.test_type,
           lr.result_value,
           lr.test_date
-   FROM lab_result lr
-   JOIN patient p ON p.patient_id = lr.patient_id
+   FROM Lab_results lr
+   JOIN Patient_list p ON p.patient_id = lr.patient_id
    WHERE TIMESTAMPDIFF(YEAR, p.date_of_birth,CURDATE()) >60
    ORDER BY p.last_name, p.first_name, lr.test_date;
  
@@ -190,7 +190,7 @@ DELIMITER $$
               CONCAT(d.first_name,' ', d.last_name) AS doctor_name,
               d.specialty
        FROM appointment a
-       JOIN patient p ON p.patient_id = a.patient_id
+       JOIN Patient_list p ON p.patient_id = a.patient_id
        JOIN doctor d ON d.doctor_id = a.doctor_id
        WHERE a.patient_id = p_patient_id
        ORDER BY a.appointment_date;
@@ -206,8 +206,8 @@ DELIMITER $$
               CONCAT(d.first_name,' ', d.last_name) AS doctor_name,
               CONCAT(p.first_name,' ', p.last_name) AS patient_name
        FROM appointment a
-       JOIN doctor d ON d.doctor_id = a.doctor_id
-       JOIN patient p ON p.patient_id = a.patient_id
+       JOIN Doctor_list d ON d.doctor_id = a.doctor_id
+       JOIN Patient_list p ON p.patient_id = a.patient_id
        WHERE a.doctor_id = p_doctor_id
        ORDER BY a.appointment_date;
   END$$
@@ -220,11 +220,11 @@ DELIMITER $$
               CONCAT(d.first_name,' ',d.last_name) AS 'Doctor Name',
               CONCAT(p.first_name,' ',p.last_name) AS 'Patient Name',
               h.hospital_name  AS 'Hospital Name'
-       FROM prescription pr
-       JOIN medication m ON m.medication_id = pr.medication_id
-       JOIN doctor d ON d.doctor_id = pr.doctor_id
-       JOIN patient p ON p.patient_id = pr.patient_id
-       JOIN hospital h ON h.hospital_id = d.hospital_id
+       FROM Prescription_list pr
+       JOIN Medication_list m ON m.medication_id = pr.medication_id
+       JOIN Doctor_list d ON d.doctor_id = pr.doctor_id
+       JOIN Patient_list p ON p.patient_id = pr.patient_id
+       JOIN Hospital_list h ON h.hospital_id = d.hospital_id
        WHERE h.hospital_name = p_hospital_name
        ORDER BY m.medication_name ASC;
   END$$
@@ -239,10 +239,10 @@ DELIMITER ;
           CONCAT(p.first_name,' ',p.last_name) AS 'Patient Name',
           h.hospital_name,
           h.accreditation_date
-   FROM lab_result lr
-   JOIN doctor d ON d.doctor_id = lr.doctor_id
-   JOIN hospital h ON h.hospital_id = d.hospital_id
-   JOIN patient p ON p.patient_id = lr.patient_id
+   FROM Lab_results lr
+   JOIN Doctor_list d ON d.doctor_id = lr.doctor_id
+   JOIN Hospital_list h ON h.hospital_id = d.hospital_id
+   JOIN Patient_list p ON p.patient_id = lr.patient_id
    WHERE h.accreditation_date >= '2013-01-01'
       AND h.accreditation_date <'2021-01-01'
    ORDER BY lr.test_date;
@@ -254,9 +254,9 @@ DELIMITER ;
            d.specialty ,
            h.hospital_name,
     COUNT(pr.prescription_id) AS TotalPrescription
-    FROM doctor d
-    JOIN prescription pr ON pr.doctor_id = d.doctor_id
-    JOIN hospital h ON h.hospital_id = d.hospital_id
+    FROM Doctor_list d
+    JOIN Prescription_list pr ON pr.doctor_id = d.doctor_id
+    JOIN Hospital_list h ON h.hospital_id = d.hospital_id
     GROUP BY d.doctor_id,d.first_name,d.last_name,d.specialty,h.hospital_name
     ORDER BY TotalPrescription DESC LIMIT 1;
 
@@ -267,14 +267,14 @@ DELIMITER ;
            d.specialty,
            h.hospital_name,
            h.number_of_beds
-    FROM doctor d
-    JOIN hospital h ON h.hospital_id = d.hospital_id
-    where h.number_of_beds = (SELECT MAX(number_of_beds) FROM hospital)
+    FROM Doctor_list d
+    JOIN Hospital_list h ON h.hospital_id = d.hospital_id
+    where h.number_of_beds = (SELECT MAX(number_of_beds) FROM Hospital_list)
     ORDER BY d.last_name,d.first_name;
 
 --  All hospital names accredited prior to 2015 that have Emergency Service facilities
   CREATE OR REPLACE VIEW list_pre2015_emergency_hospital AS
-   SELECT hospital_name FROM hospital WHERE accreditation_date <'2015-01-01' AND emergency_services = 'Yes'
+   SELECT hospital_name FROM Hospital_list WHERE accreditation_date <'2015-01-01' AND emergency_services = 'Yes'
    ORDER BY hospital_name;
 
 --  All patients registered with doctors based at hospital with < 400 beds
