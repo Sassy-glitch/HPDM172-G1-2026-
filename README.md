@@ -36,16 +36,16 @@ Entity–relationship diagram (ERD) of a healthcare database showing relationshi
 ### Information Included:
 | Table | Purpose | Rows |
 |---|---|---|
-| hospitals | Details of each hospital (beds, type, accreditation, emergency services) | 40 |
-| doctors | Doctors and the hospital each works at | 100 |
-| patients | Patients and their registered doctor | 600 |
-| medications | Available medications | 30 |
-| prescriptions | Medication prescribed to a patient by a doctor | 500 |
-| diseases | List of diseases | 20 |
-| disease_medication | Which medication treats which disease | 55 |
-| disease_specialist | Which doctor specialises in which disease | 299 |
-| appointments | Scheduled appointments | 300 |
-| lab_results | Lab test results for patients | 300 |
+| Hospital_list | Details of each hospital (beds, type, accreditation, emergency services) | 40 |
+| Doctor_list| Doctors and the hospital each works at | 100 |
+| Patient_list | Patients and their registered doctor | 600 |
+| Medication_list | Available medications | 30 |
+| Prescription_list | Medication prescribed to a patient by a doctor | 500 |
+| Disease_list | List of diseases | 20 |
+| Disease_medication | Which medication treats which disease | 55 |
+| Disease_specialist | Which doctor specialises in which disease | 299 |
+| Appointment | Scheduled appointments | 300 |
+| Lab_results | Lab test results for patients | 300 |
 
   
 ### Key Relationships:
