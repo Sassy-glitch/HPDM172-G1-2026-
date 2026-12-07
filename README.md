@@ -70,8 +70,7 @@ Column Names: Lowercase, underscores between words (snake case)
 
 SQL Constraints: Uppercase (screaming snake case)
 
-
-- Query files: numbered with a clear name -
+Query files: Labelled with a clear output description
 
 ## How To Use: 
 1. Clone the repository
