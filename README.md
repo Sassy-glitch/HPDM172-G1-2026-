@@ -21,8 +21,8 @@ Built for HPDM172 Coursework by Group 1.
 |---|---|
 | `Planning` | ERD, flowchart, pseudocode |
 | `Data` | CSV files used for import |
-| `SQL Tables` | Table creation scripts and the 19 query files |
-| `SQL Code` | Full MySQL export (mysqldump) |
+| `SQL Tables & Queries` | Table creation scripts and the 19 query files |
+| `SQL Export` | Full MySQL export (mysqldump) |
 | `Group Admin` | Meeting agendas, minutes, action plan |
 | `Gen AI` | How generative AI was used in this assignment |
 | `README.md` | GitHub Pages content |
