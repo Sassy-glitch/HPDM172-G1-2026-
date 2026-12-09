@@ -63,9 +63,9 @@ One doctor has many patients; each patient is registered to one doctor.
 
 A prescription is for one patient, one doctor and one medication.
 
-Diseases and medications are many-to-many, linked through diseases_medication.
+Diseases and medications are many-to-many, linked through Diseases_medication.
 
-Diseases and doctors are many-to-many (specialists), linked through disease_specialist.
+Diseases and doctors are many-to-many (specialists), linked through Disease_specialist.
 
 Appointments and lab results each belong to one patient and are requested by one doctor.
 
