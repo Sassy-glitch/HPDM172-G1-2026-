@@ -20,6 +20,7 @@ Built for HPDM172 Coursework by Group 1.
 
 
 ## Contents: 
+
 | Folder / File | Description |
 |---|---|
 | Planning Documents | ERD (image and text), database flowchart, flowchart and pseudocode for every query |
@@ -41,6 +42,7 @@ Entity Relationship Diagram (ERD) of a healthcare database showing relationships
 
 
 ### Information Included:
+
 | Table | Purpose | Rows |
 |---|---|---|
 | Hospital_list | Details of each hospital (beds, type, accreditation, emergency services) | 40 |
