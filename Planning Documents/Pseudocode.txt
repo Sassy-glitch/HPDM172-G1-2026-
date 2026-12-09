@@ -27,7 +27,7 @@ SORT by prescription_date
 OUTPUT prescription_id, prescription_date, doctor_name, patient_name, medication_name, dosage
 
 
-#Query 4: List all prescriptions ordered by patient name
+#Query 4: List all prescriptions ordered by patient name alphabetically
 GET all prescriptions
 LINK each prescription to its patient using patient_id
 LINK each prescription to its medication using medication_id
