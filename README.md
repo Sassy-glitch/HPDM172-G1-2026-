@@ -22,19 +22,18 @@ Built for HPDM172 Coursework by Group 1.
 ## Contents: 
 | Folder / File | Description |
 |---|---|
-| `Planning Documents` | ERD (image and text), database flowchart, flowchart and pseudocode for every query |
-| `Data/CSV` | The 10 CSV files containing the generated data |
-| `Data/testing_the_data.txt` | How the data was generated and the checks we ran on it |
-| `SQL Code/Importing the CSV.txt` | Step-by-step explanation of how the CSV data was imported into MySQL |
-| `SQL Tables & Queries/Tables.sql` | Creates the database and all 10 tables, and inserts the CSV data |
-| `SQL Tables & Queries/Queries.sql` | Creates the 19 queries (stored procedures and views) |
-| `SQL Tables & Queries/Test Queries.sql` | Runs every query with example inputs |
-| `SQL Tables & Queries/SQL Query Plan.txt` | List of every table and its columns |
-| `SQL Export` | Full MySQL export of the finished database (mysqldump) |
-| `Group Admin` | Teamwork portfolio: meeting agendas, meeting minutes, action plans and task allocations |
-| `AI Declaration` | How generative AI was used in this assignment |
-| `README.md` | This file, also shown as the GitHub Pages website |
-
+| Planning Documents | ERD (image and text), database flowchart, flowchart and pseudocode for every query |
+| Data/CSV | The 10 CSV files containing the generated data |
+| Data/testing_the_data.txt | How the data was generated and the checks we ran on it |
+| SQL Code/Importing the CSV.txt | Step-by-step explanation of how the CSV data was imported into MySQL |
+| SQL Tables & Queries/Tables.sql | Creates the database and all 10 tables, and inserts the CSV data |
+| SQL Tables & Queries/Queries.sql | Creates the 19 queries (stored procedures and views) |
+| SQL Tables & Queries/Test Queries.sql | Runs every query with example inputs |
+| SQL Tables & Queries/SQL Query Plan.txt | List of every table and its columns |
+| SQL Export | Full MySQL export of the finished database (mysqldump) |
+| Group Admin | Teamwork portfolio: meeting agendas, meeting minutes, action plans and task allocations |
+| AI Declaration | How generative AI was used in this assignment |
+| README.md | This file, also shown as the GitHub Pages website |
 
 ## Database Overview:
 Entity Relationship Diagram (ERD) of a healthcare database showing relationships between hospitals, doctors, patients, appointments, prescriptions, medications, diseases, and laboratory results.
