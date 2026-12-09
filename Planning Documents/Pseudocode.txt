@@ -26,7 +26,16 @@ KEEP only prescriptions whose doctor_id matches the input
 SORT by prescription_date
 OUTPUT prescription_id, prescription_date, doctor_name, patient_name, medication_name, dosage
 
-#Query 4: Add a new patient registered with a doctor
+
+#Query 4: List all prescriptions ordered by patient name
+GET all prescriptions
+LINK each prescription to its patient using patient_id
+LINK each prescription to its medication using medication_id
+LINK each prescription to its doctor using doctor_id
+SORT by last_name, then first_name, then prescription_date
+OUTPUT prescription_id, last_name, first_name, medication_name, dosage, doctor_name, prescription_date
+
+#Query 5: Add a new patient registered with a doctor
 INPUT: first_name, last_name, date_of_birth, address, doctor_id
 IF doctor_id does not exist in Doctor_list THEN
   OUTPUT "Doctor does not exist - patient not added"
@@ -36,14 +45,14 @@ ELSE
   OUTPUT the new patient_id
 ENDIF
 
-#Query 5: Update the address of an existing patient
+#Query 6: Update the address of an existing patient
 INPUT: patient_id, new_address
 FIND the patient in Patient_list
 KEEP only the patient whose patient_id matches the input
 CHANGE their address to new_address
 OUTPUT the number of rows updated
 
-#Query 6: List of patients mailing list for one hospital
+#Query 7: List of patients mailing list for one hospital
 INPUT: hospital_name
 GET all patients
 LINK each patient to their doctor using doctor_id
@@ -51,8 +60,16 @@ LINK each doctor to their hospital using hospital_id
 KEEP only patients whose hospital_name matches the input
 SORT by last_name, then first_name
 OUTPUT patient_name, address
- 
-#Query 7: List of patients possibly suffering from a particular disease
+
+#Query 8: List doctors at Teaching hospitals accredited between 2015 and 2024
+GET all doctors
+LINK each doctor to their hospital using hospital_id
+KEEP only doctors whose hospital_type is Teaching
+KEEP only doctors whose accreditation_date is between 2015 and 2024
+SORT by hospital_name, then last_name
+OUTPUT doctor_id, doctor_name, specialty, hospital_name, accreditation_date
+
+#Query 9: List of patients possibly suffering from a particular disease
 INPUT: disease_name
 GET all diseases
 LINK each disease to its medication in Disease_medication using disease_id
@@ -64,7 +81,7 @@ REMOVE duplicate rows
 SORT by patient_name
 OUTPUT patient_id, patient_name, disease_name, medication_name
 
-#Query 8: List of doctors specialising in a particular disease
+#Query 10: List of doctors specialising in a particular disease
 INPUT: disease_name
 GET all diseases
 LINK each disease to its specialists in Disease_specialist using disease_id
@@ -74,7 +91,15 @@ KEEP only doctors whose disease_name matches the input
 SORT by hospital_name, then last_name
 OUTPUT doctor_id, doctor_name, specialty, hospital_name, disease_name
 
-#Query 9: List appointments for a particular patient
+#Query 11: List of lab results of patients over 60
+GET all lab results
+LINK each lab result to its patient using patient_id
+CALCULATE each patient's age from date_of_birth
+KEEP only lab results where the patient's age is over 60
+SORT by last_name, then first_name, then test_date
+OUTPUT lab_result_id, patient_name, patient_age, test_type, result_value, test_date
+
+#Query 12: List appointments for a particular patient
 INPUT: patient_id
 GET all appointments
 LINK each appointment to its patient using patient_id
@@ -83,7 +108,7 @@ KEEP only appointments whose patient_id matches the input
 SORT by appointment_date
 OUTPUT appointment_id, appointment_date, status, patient_name, doctor_name, specialty
 
-#Query 10: List appointments for a particular doctor
+#Query 13: List appointments for a particular doctor
 INPUT: doctor_id
 GET all appointments
 LINK each appointment to its doctor using doctor_id
@@ -92,7 +117,7 @@ KEEP only appointments whose doctor_id matches the input
 SORT by appointment_date
 OUTPUT appointment_id, appointment_date, status, doctor_name, patient_name
 
-#Query 11: List prescriptions from a hospital 
+#Query 14: List prescriptions from a hospital 
 INPUT: hospital_name
 GET all prescriptions
 LINK each prescription to its medication using medication_id
@@ -103,31 +128,16 @@ KEEP only prescriptions whose hospital_name matches the input
 SORT by medication_name
 OUTPUT medication_name, doctor_name, patient_name, hospital_name
 
-#Query 12: List all prescriptions ordered by patient name
-GET all prescriptions
-LINK each prescription to its patient using patient_id
-LINK each prescription to its medication using medication_id
-LINK each prescription to its doctor using doctor_id
-SORT by last_name, then first_name, then prescription_date
-OUTPUT prescription_id, last_name, first_name, medication_name, dosage, doctor_name, prescription_date
-
-#Query 13: List doctors at Teaching hospitals accredited between 2015 and 2024
-GET all doctors
-LINK each doctor to their hospital using hospital_id
-KEEP only doctors whose hospital_type is Teaching
-KEEP only doctors whose accreditation_date is between 2015 and 2024
-SORT by hospital_name, then last_name
-OUTPUT doctor_id, doctor_name, specialty, hospital_name, accreditation_date
-
-#Query 14: List of lab results of patients over 60
+#Query 15: List lab results from hospitals accredited between 2013 and 2020
 GET all lab results
+LINK each lab result to its doctor using doctor_id
+LINK each doctor to their hospital using hospital_id
 LINK each lab result to its patient using patient_id
-CALCULATE each patient's age from date_of_birth
-KEEP only lab results where the patient's age is over 60
-SORT by last_name, then first_name, then test_date
-OUTPUT lab_result_id, patient_name, patient_age, test_type, result_value, test_date
+KEEP only lab results whose hospital's accreditation_date is between 2013 and 2020
+SORT by test_date
+OUTPUT lab_result_id, test_type, result_value, test_date, patient_name, hospital_name, accreditation_date
 
-#Query 15: Identify the doctor with the most prescriptions
+#Query 16: Identify the doctor with the most prescriptions
 GET all doctors
 LINK each doctor to their prescriptions using doctor_id
 LINK each doctor to their hospital using hospital_id
@@ -137,7 +147,7 @@ KEEP only doctors whose count equals the highest
 SORT by last_name, then first_name
 OUTPUT doctor_id, doctor_name, specialty, hospital_name, total_prescriptions
 
-#Query 16: List doctors at the hospital with the most beds
+#Query 17: List doctors at the hospital with the most beds
 GET all doctors
 LINK each doctor to their hospital using hospital_id
 FIND the largest number_of_beds in Hospital_list
@@ -145,26 +155,17 @@ KEEP only doctors whose hospital's number_of_beds equals the largest
 SORT by last_name, then first_name
 OUTPUT doctor_id, doctor_name, specialty, hospital_name, number_of_beds
 
-#Query 17: List hospitals accredited before 2015 with emergency services
+#Query 18: List hospitals accredited before 2015 with emergency services
 GET all hospitals
 KEEP only hospitals whose accreditation_date is before 2015
 KEEP only hospitals whose emergency_services is Yes
 SORT by hospital_name
 OUTPUT hospital_name
 
-#Query 18: List patients registered with doctors at hospitals with fewer than 400 beds
+#Query 19: List patients registered with doctors at hospitals with fewer than 400 beds
 GET all patients
 LINK each patient to their doctor using doctor_id
 LINK each doctor to their hospital using hospital_id
 KEEP only patients whose hospital's number_of_beds is less than 400
 SORT by hospital_name, then last_name, then first_name
 OUTPUT patient_id, patient_name, address, doctor_name, hospital_name, number_of_beds
-
-#Query 19: List lab results from hospitals accredited between 2013 and 2020
-GET all lab results
-LINK each lab result to its doctor using doctor_id
-LINK each doctor to their hospital using hospital_id
-LINK each lab result to its patient using patient_id
-KEEP only lab results whose hospital's accreditation_date is between 2013 and 2020
-SORT by test_date
-OUTPUT lab_result_id, test_type, result_value, test_date, patient_name, hospital_name, accreditation_date
