@@ -2,6 +2,8 @@
 USE Hospital_database;
 
 DELIMITER $$
+
+ 
 -- Query 1: List doctors at a particular hospital
 
  DROP PROCEDURE IF EXISTS list_doctor_at_hospital$$
@@ -17,7 +19,9 @@ DELIMITER $$
          ORDER BY d.last_name,d.first_name;
    END$$
 
--- All Prescriptions for a particular patient,ordered by date
+    
+-- Query 2: List prescriptions for a particular patient, ordered by date
+    
 DROP PROCEDURE IF EXISTS list_prescription_for_patient$$
    CREATE PROCEDURE list_prescription_for_patient(IN p_patient_id INT)
    BEGIN
@@ -35,7 +39,8 @@ DROP PROCEDURE IF EXISTS list_prescription_for_patient$$
          ORDER BY pr.prescription_date;
   END$$
 
--- All prescriptions by particular Doctor
+   
+-- Query 3: List prescriptions made by a particular doctor
  
 DROP PROCEDURE IF EXISTS list_prescription_by_doctor$$
    CREATE PROCEDURE  list_prescription_by_doctor(IN p_doctor_id INT)
