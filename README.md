@@ -89,6 +89,10 @@ Query files: Labelled with a clear output description
 Full details: [Importing the CSV.txt](SQL%20Code/Importing%20the%20CSV.txt) and [testing_the_data.txt](Data/testing_the_data.txt).
 
 ## How To Use: 
+1. Clone the repository
+2. Create the database
+3. Run a query
+
 Run the scripts in SQL Tables & Queries in the following order:
 
 | Order | File | Purpose |
