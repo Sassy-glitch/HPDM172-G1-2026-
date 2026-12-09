@@ -2035,7 +2035,8 @@ VALUES
 -- 9. Medication Table
 CREATE TABLE Disease_medication(    
 disease_id INT NOT NULL,     
-medication_id INT NOT NULL,        
+medication_id INT NOT NULL,   
+PRIMARY KEY (disease_id, medication_id),
 
 FOREIGN KEY(disease_id) REFERENCES Disease_list(disease_id), 
 FOREIGN KEY(medication_id) REFERENCES Medication_list(medication_id)         
