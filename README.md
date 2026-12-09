@@ -29,7 +29,7 @@ Built for HPDM172 Coursework by Group 1.
 | SQL Tables & Queries/Tables.sql | Creates the database and all 10 tables, and inserts the CSV data |
 | SQL Tables & Queries/Queries.sql | Creates the 19 queries (stored procedures and views) |
 | SQL Tables & Queries/Test Queries.sql | Runs every query with example inputs |
-| SQL Tables & Queries/SQL Query Plan.txt | List of every table and its columns |
+| SQL Tables & Queries/SQL Query Plan | List of every table and its columns |
 | SQL Export | Full MySQL export of the finished database (mysqldump) |
 | Group Admin | Teamwork portfolio: meeting agendas, meeting minutes, action plans and task allocations |
 | AI Declaration | How generative AI was used in this assignment |
