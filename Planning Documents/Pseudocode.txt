@@ -63,7 +63,7 @@ CHANGE their address to new_address
 OUTPUT the number of rows updated
 
 
-#Query 7: List of patients mailing list for one hospital
+#Query 7: List of patient names and addresses at one hospital
 
 INPUT: hospital_name
 GET all patients
@@ -142,7 +142,7 @@ SORT by appointment_date
 OUTPUT appointment_id, appointment_date, status, doctor_name, patient_name
 
 
-#Query 14: List prescriptions from a hospital 
+#Query 14: List prescriptions from a hospital alphabetically by prescription
 
 INPUT: hospital_name
 GET all prescriptions
