@@ -2,7 +2,7 @@
 USE Hospital_database;
 
 DELIMITER $$
--- All Doctors based at a particular Hospital
+-- Query 1: List doctors at a particular hospital
 
  DROP PROCEDURE IF EXISTS list_doctor_at_hospital$$
    CREATE PROCEDURE list_doctor_at_hospital(IN p_hospital_name VARCHAR(100))
