@@ -86,7 +86,9 @@ This project is coursework so the repository is no longer active; no contributio
 
 
 ## SQL Queries: 
-Labelled with a clear output description
+Labelled with a number, clear output description followed by the SQL code
+
+### Query Colour Key:
 
 Red Text: SQL constraints (uppercase (screaming snake case))
 
