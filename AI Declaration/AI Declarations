@@ -16,14 +16,25 @@ We acknowledge the following uses of GenAI tools in this assessment:
 
 We declare that we have referenced use of GenAI outputs within our assessment in line with the University referencing guidelines.
 
-+------------+-----------------+--------------------------+----------------------------------------------------+---------------------+--------------------------+
-| DATE       | GENAI TOOL USED | PURPOSE                  | PROMPT                                             | HYPERLINK TO OUTPUT | SECTION OF WORK USED FOR |
-+------------+-----------------+--------------------------+----------------------------------------------------+---------------------+--------------------------+
-| 10/11/2026 | Claude          | To help create data CSVs | 'I am completing a university database assignment  | N.A.                | Data Generation          |
-|            |                 |                          | using MySQL. I need realistic but fictional data   |                     |                          |
-|            |                 |                          | for a hospital database. The data must be          |                     |                          |
-|            |                 |                          | internally consistent so that foreign key          |                     |                          |
-|            |                 |                          | relationships work correctly. Generate the data in |                     |                          |
-|            |                 |                          | CSV format first. [Then individual prompts for     |                     |                          |
-|            |                 |                          | data criteria]'                                    |                     |                          |
-+------------+-----------------+--------------------------+----------------------------------------------------+---------------------+--------------------------+
++------------+-----------------+----------------------------+----------------------------------------------------+---------------------------------------------------------------+----------------------------+
+| DATE       | GENAI TOOL USED | PURPOSE                    | PROMPT                                             | HYPERLINK TO OUTPUT                                           | SECTION OF WORK USED FOR   |
++------------+-----------------+----------------------------+----------------------------------------------------+---------------------------------------------------------------+----------------------------+
+| 10/11/2026 | Claude          | To help create data CSVs   | 'I am completing a university database assignment  | https://claude.ai/share/8b4b2214-3b15-4ff1-9a23-837f260e1e6f  | Data Generation            |
+|            |                 |                            | using MySQL. I need realistic but fictional data   |                                                               |                            |
+|            |                 |                            | for a hospital database. The data must be          |                                                               |                            |
+|            |                 |                            | internally consistent so that foreign key          |                                                               |                            |
+|            |                 |                            | relationships work correctly. Generate the data in |                                                               |                            |
+|            |                 |                            | CSV format first. [Then individual prompts for     |                                                               |                            |
+|            |                 |                            | data criteria]'                                    |                                                               |                            |
++------------+-----------------+----------------------------+----------------------------------------------------+---------------------------------------------------------------+----------------------------+
+| 16/11/2026 | Claude          | To explain database        | Explain database relationships for ERDs in simple  | https://claude.ai/share/7cd48576-01f4-4657-8f75-5fff6e9f2de8  | Planning Document (ERD)    |
+|            |                 | relationships for ERD. To  | terms. Covering: primary keys, foreign keys,       |                                                               | design                     |
+|            |                 | find which website is best | one-to-one, one-to-many and many-to-many           |                                                               |                            |
+|            |                 | to use to design the ERD.  | relationships.                                     |                                                               |                            |
++------------+-----------------+----------------------------+----------------------------------------------------+---------------------------------------------------------------+----------------------------+
+| 12/09/2026 | Claude          | To ensure prescriptions    | Please change the dates of the prescription so     | https://claude.ai/share/122f9859-5722-4c66-9496-0a9666c725b1  | Data Generation            |
+|            |                 | are found only in the last | that they lie between March 2025 and November      |                                                               |                            |
+|            |                 | two years and make sure    | 2026, and change the dates of the appointments so  |                                                               |                            |
+|            |                 | appointments start in the  | that the first date starts in Jan 2027             |                                                               |                            |
+|            |                 | future                     |                                                    |                                                               |                            |
++------------+-----------------+----------------------------+----------------------------------------------------+---------------------------------------------------------------+----------------------------+
