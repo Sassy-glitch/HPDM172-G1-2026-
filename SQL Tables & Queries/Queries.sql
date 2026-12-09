@@ -60,7 +60,10 @@ DROP PROCEDURE IF EXISTS list_prescription_by_doctor$$
    END$$
 
  DELIMITER ;
- -- All prescription orderd by patient name alphabetically
+
+
+ -- Query 4: List all prescriptions ordered by patient name alphabetically
+
    CREATE OR REPLACE VIEW list_all_prescription_by_patient_name AS
    SELECT pr.prescription_id,
           p.last_name AS patient_last_name,
@@ -76,7 +79,10 @@ DROP PROCEDURE IF EXISTS list_prescription_by_doctor$$
    ORDER BY p.last_name,p.first_name,pr.prescription_date;
  
 DELIMITER $$
--- Add a new patient
+
+ 
+-- Query 5: Add a new patient registered with a doctor
+ 
    DROP PROCEDURE IF EXISTS add_new_patient$$
    CREATE PROCEDURE add_new_patient(
        IN p_first_name VARCHAR(50),
@@ -97,7 +103,9 @@ DELIMITER $$
        SELECT v_new_id AS new_patient_id;
   END$$
 
--- Modify address details of an existing patient
+   
+-- Query 6: Update the address of an existing patient
+   
   DROP PROCEDURE IF EXISTS update_patient_address$$
    CREATE PROCEDURE update_patient_address(
        IN p_patient_id INT,
@@ -109,7 +117,9 @@ DELIMITER $$
        SELECT ROW_COUNT() AS RowsUpdated;
    END$$
 
--- Names and addresses of patients registered to doctors at one hospital
+    
+-- Query 7: List of patient names and addresses at one hospital
+    
   DROP PROCEDURE IF EXISTS list_patient_mailing_by_hospital$$
    CREATE PROCEDURE list_patient_mailing_by_hospital(IN p_hospital_name VARCHAR(100))
    BEGIN
@@ -122,7 +132,10 @@ DELIMITER $$
   END$$
 
 DELIMITER ;
- -- Doctors at Teaching hospital accredited between 2015 and 2024
+
+
+ -- Query 8: List doctors at Teaching hospitals accredited between 2015 and 2024
+
  CREATE OR REPLACE VIEW list_doctor_teaching_hospital_accredited_2015_2024 AS
    SELECT d.doctor_id,
           CONCAT(d.first_name,' ',d.last_name) as doctor_name,
@@ -137,7 +150,10 @@ DELIMITER ;
    ORDER BY h.hospital_name, d.last_name;
  
 DELIMITER $$
--- Patient who may have a particular disease, based on the medication they have been prescribed
+
+ 
+-- Query 9: List of patients possibly suffering from a particular disease based on prescription
+ 
   DROP PROCEDURE IF EXISTS list_patient_possibly_with_disease$$
    CREATE PROCEDURE list_patient_possibly_with_disease(IN p_disease_name VARCHAR(100))
    BEGIN
@@ -155,7 +171,9 @@ DELIMITER $$
        ORDER BY patient_name;
    END$$
 
--- Doctors who specialise in a particular disease
+    
+-- Query 10: List of doctors specialising in a particular disease
+    
   DROP PROCEDURE IF EXISTS list_doctor_specialising_in_disease$$
    CREATE PROCEDURE list_doctor_specialising_in_disease(IN p_disease_name VARCHAR(100))
    BEGIN
@@ -173,7 +191,10 @@ DELIMITER $$
   END$$
 
  DELIMITER ;
--- All lab results for all patients over 60 years of age
+
+
+-- Query 11: List of lab results of patients over 60
+
   CREATE OR REPLACE VIEW list_lab_result_patient_over_age_60 AS
    SELECT lr.lab_result_id,
           CONCAT(p.first_name,' ',p.last_name) AS patient_name,
@@ -188,7 +209,9 @@ DELIMITER $$
  
 
 DELIMITER $$
--- All appointments for a given patient
+
+ 
+-- Query 12: List appointments for a particular patient
   DROP PROCEDURE IF EXISTS list_appointment_for_patient$$
    CREATE PROCEDURE list_appointment_for_patient(IN p_patient_id INT)
    BEGIN
@@ -205,7 +228,8 @@ DELIMITER $$
        ORDER BY a.appointment_date;
   END$$
 
--- All appointments for a given doctor
+   
+-- Query 13: List appointments for a particular doctor
   DROP PROCEDURE IF EXISTS list_appointment_for_doctor$$
    CREATE PROCEDURE list_appointment_for_doctor(IN p_doctor_id INT)
    BEGIN
@@ -221,7 +245,8 @@ DELIMITER $$
        ORDER BY a.appointment_date;
   END$$
 
--- All prescription made from a particular hospital ordered alphabetically by medication name
+-- Query 14: List prescriptions from a hospital alphabetically by prescription
+   
   DROP PROCEDURE IF EXISTS list_prescription_by_hospital_report$$
     CREATE PROCEDURE  list_prescription_by_hospital_report(IN p_hospital_name VARCHAR(100))
     BEGIN
@@ -239,7 +264,10 @@ DELIMITER $$
   END$$
 
 DELIMITER ;
--- All lab results from all hospitals accredited between 2013 and 2020
+
+
+-- Query 15: List lab results from hospitals accredited between 2013 and 2020
+
   CREATE OR REPLACE VIEW list_lab_result_hospital_accredited_2013_2020 AS
    SELECT lr.lab_result_id,
           lr.test_type,
@@ -255,8 +283,10 @@ DELIMITER ;
    WHERE h.accreditation_date >= '2013-01-01'
       AND h.accreditation_date <'2021-01-01'
    ORDER BY lr.test_date;
- 
--- Most of the prescriptions made by which doctor
+
+
+-- Query 16: Identify the doctor with the most prescriptions
+
   CREATE OR REPLACE VIEW top_prescribing_doctor AS
     SELECT d.doctor_id,
            CONCAT(d.first_name,' ',d.last_name) AS 'Doctor Name',
@@ -275,7 +305,9 @@ DELIMITER ;
     )
     ORDER BY d.last_name, d.first_name;
 
--- All doctors at the hospital with the biggest size (number of beds)
+
+-- Query 17: List doctors at the hospital with the most beds
+
   CREATE OR REPLACE VIEW list_doctor_at_largest_hospital AS
     SELECT d.doctor_id,
            CONCAT(d.first_name,' ',d.last_name) AS 'Doctor Name',
@@ -287,12 +319,14 @@ DELIMITER ;
     where h.number_of_beds = (SELECT MAX(number_of_beds) FROM Hospital_list)
     ORDER BY d.last_name,d.first_name;
 
---  All hospital names accredited prior to 2015 that have Emergency Service facilities
+--  Query 18: List hospitals accredited before 2015 with emergency services
+
   CREATE OR REPLACE VIEW list_pre2015_emergency_hospital AS
    SELECT hospital_name FROM Hospital_list WHERE accreditation_date <'2015-01-01' AND emergency_services = 'Yes'
    ORDER BY hospital_name;
 
---  All patients registered with doctors based at hospital with < 400 beds
+--  Query 19: List patients registered with doctors at hospitals with fewer than 400 beds
+
  CREATE OR REPLACE VIEW list_patient_at_small_hospital AS
    SELECT p.patient_id,
    CONCAT(p.first_name,' ', p.last_name) AS 'Patient Name',
