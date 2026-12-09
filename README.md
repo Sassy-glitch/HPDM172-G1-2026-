@@ -80,6 +80,14 @@ Query files: Labelled with a clear output description
 This project is coursework so the repository is no longer active; no contribution or upload instructions are provided.
 
 ## SQL Queries: 
+Labelled with a clear output description
+
+Red Text: SQL constraints (uppercase (screaming snake case))
+
+Blue Text: Column names (lowercase, underscores between words (snake case))
+
+White Text: Tables name, variables and functions
+
 
 ## Members: 
 1. Anuja Alias
