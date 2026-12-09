@@ -30,7 +30,7 @@ Built for HPDM172 Coursework by Group 1.
 | SQL Tables & Queries/Queries.sql | Creates the 19 queries (stored procedures and views) |
 | SQL Tables & Queries/Test Queries.sql | Runs every query with example inputs |
 | SQL Tables & Queries/SQL Query Plan | List of every table and its columns |
-| SQL Export | Full MySQL export of the finished database (mysqldump) |
+| SQL Export/Hospital_database.sql | Full MySQL export of the finished database (tables, data, stored procedures and views), created with mysqldump |
 | Group Admin | Teamwork portfolio: meeting agendas, meeting minutes, action plans and task allocations |
 | AI Declaration | How generative AI was used in this assignment |
 | README.md | This file, also shown as the GitHub Pages website |
@@ -107,7 +107,12 @@ SOURCE <path>/SQL Tables & Queries/Tables.sql
 SOURCE <path>/SQL Tables & Queries/Queries.sql
 SOURCE <path>/SQL Tables & Queries/Test Queries.sql
 ```
-Alternatively, restore the complete database from the dump in SQL Export.
+Alternatively, restore the complete database in one step from the mysqldump export:
+```
+CREATE DATABASE Hospital_database;
+USE Hospital_database;
+SOURCE <path>/SQL Export/Hospital_database.sql
+```
 
 This project is coursework so the repository is no longer active; no contribution or upload instructions are provided.
 
