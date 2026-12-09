@@ -1,7 +1,9 @@
 # HPDM172 Group 1 2026 Project
 
+
 ## Website: 
 https://sassy-glitch.github.io/HPDM172-G1-2026-/
+
 
 ## Project Description: 
 A MySQL hospital database covering:
@@ -16,6 +18,7 @@ A MySQL hospital database covering:
 
 Built for HPDM172 Coursework by Group 1. 
 
+
 ## Contents: 
 | Folder | Description |
 |---|---|
@@ -27,10 +30,10 @@ Built for HPDM172 Coursework by Group 1.
 | `Gen AI` | How generative AI was used in this assignment |
 | `README.md` | GitHub Pages content |
 
-## Database Overview:
-Entity–relationship diagram (ERD) of a healthcare database showing relationships between hospitals, doctors, patients, appointments, prescriptions, medications, diseases, and laboratory results.
-<img width="1697" height="1342" alt="image" src="https://github.com/user-attachments/assets/00e97d63-8cad-4441-91b2-9afaa1e37d8a" />
 
+## Database Overview:
+Entity Relationship Diagram (ERD) of a healthcare database showing relationships between hospitals, doctors, patients, appointments, prescriptions, medications, diseases, and laboratory results.
+<img width="1697" height="1342" alt="image" src="https://github.com/user-attachments/assets/00e97d63-8cad-4441-91b2-9afaa1e37d8a" />
 
 
 ### Information Included:
@@ -62,6 +65,7 @@ Diseases and doctors are many-to-many (specialists), linked through disease_spec
 
 Appointments and lab results each belong to one patient and are requested by one doctor.
 
+
 ### Naming Conventions:
 
 Table Names: Capitalised, singular, underscores between words.
@@ -72,12 +76,14 @@ SQL Constraints: Uppercase (screaming snake case)
 
 Query files: Labelled with a clear output description
 
+
 ## How To Use: 
 1. Clone the repository
 3. Create the database
 4. Run a query
    
 This project is coursework so the repository is no longer active; no contribution or upload instructions are provided.
+
 
 ## SQL Queries: 
 Labelled with a clear output description
@@ -97,6 +103,7 @@ White Text: Tables name, variables and functions
 5. Sassy Drake
 
 (See Group Admin for Task Assignment)
+
 
 ## AI Declaration:
 We declare that we have referenced use of generative AI outputs within our assessment in line with the University of Exeter referencing guidelines. 
