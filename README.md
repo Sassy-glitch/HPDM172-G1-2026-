@@ -32,7 +32,7 @@ Built for HPDM172 Coursework by Group 1.
 | SQL Tables & Queries/Test Queries.sql | Runs every query with example inputs |
 | SQL Tables & Queries/SQL Query Plan | List of every table and its columns |
 | SQL Export/Hospital_database.sql | Full MySQL export of the finished database (tables, data, stored procedures and views), created with mysqldump |
-| Group Admin | Teamwork portfolio: meeting agendas, meeting minutes, action plans and task allocations |
+| Team Portfolio | Teamwork portfolio: meeting agendas, meeting minutes and action plans |
 | AI Declaration | How generative AI was used in this assignment |
 | README.md | This file, also shown as the GitHub Pages website |
 
@@ -158,8 +158,6 @@ White Text: Tables name, variables and functions
 3. Maizy Carey 
 4. Nsuhoridem Ekong
 5. Sassy Drake
-
-(See Group Admin for Task Assignment)
 
 
 ## AI Declaration:
