@@ -81,5 +81,5 @@ every ID links to a real row, that patients are spread evenly across
 doctors, that hospital names are unique, and that the dates are in range.
 The checks and the SQL we used are in Data/testing_the_data.txt.
 
-After loading we checked the data abased on the brief: row counts, that every ID is linked to a real row, that patients are spread evenly across doctors, that hospitals have unique names, and that the dates are in rang. These checks and the SQL we used are in the Data/testing_the_data.txt
+After loading we checked the data abased on the brief: row counts, that every ID is linked to a real row, that patients are spread evenly across doctors, that hospitals have unique names, and that the dates are in range. These checks and the SQL we used are in the Data/testing_the_data.txt
  
