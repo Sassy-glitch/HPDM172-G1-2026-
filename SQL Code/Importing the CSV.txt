@@ -15,7 +15,7 @@ In short: we generated the data as CSV files, then converted the CSV files into 
 Step 1: The CSV files
 --------------------------------------------------------------------
 
-We generated the data using Copilot and saved one CSV file per table. The first lien of each file is the column name and every line after is a row
+We generated the data using Copilot and saved one CSV file per table. The first line of each file is the column name and every line after is a row
  
   CSV file                     Table it fills         Rows
   hospitals.csv                Hospital_list           40
